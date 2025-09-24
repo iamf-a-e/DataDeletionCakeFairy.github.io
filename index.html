@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Request Data Deletion — Cake Fairy</title>
+  <meta name="description" content="Request deletion of your personal data from Cake Fairy. Verify your identity, submit this form, and we will process your request.">
+  <style>
+    :root{
+      --primary: #f06fa1;
+      --accent: #ff87b8;
+      --soft: #f8cce0;
+      --muted: #6b6b6b;
+      --bg: #fff;
+      --radius: 12px;
+      --maxw: 920px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #fff 0%, var(--soft) 100%);
+      color: #222;
+      padding: 28px;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 32px 20px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(240,111,161,0.12);
+      margin-bottom: 28px;
+    }
+    header h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; }
+    header p { margin: 8px 0 0; opacity: 0.95; }
+
+    main.container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 10px 30px rgba(15,15,25,0.06);
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px){
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    h2 { color: var(--primary); margin-top: 0; }
+    label { display:block; font-weight:600; margin-bottom:6px; color:#333; }
+    .muted { color: var(--muted); font-size:0.95rem; margin-top:6px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #e8e8ee;
+      border-radius:10px;
+      font-size:1rem;
+      outline:none;
+    }
+    input:focus, textarea:focus, select:focus { box-shadow: 0 4px 18px rgba(240,111,161,0.12); border-color: var(--accent); }
+
+    textarea { min-height:120px; resize:vertical; }
+
+    .row { display:flex; gap:12px; }
+    .col { flex:1; }
+
+    .help {
+      background: linear-gradient(90deg, rgba(240,111,161,0.06), rgba(240,111,161,0.02));
+      border-left: 4px solid var(--primary);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+    }
+
+    .actions { margin-top:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    button.primary {
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+      color: #fff;
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(240,111,161,0.18);
+    }
+    button.ghost {
+      background:transparent;
+      border:1px solid #eee;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    .note { font-size:0.92rem; color:#555; margin-top:8px; }
+    .small { font-size:0.86rem; color:var(--muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position:fixed; inset:0; background:rgba(12,12,18,0.42);
+      display:none; align-items:center; justify-content:center; z-index:60;
+      padding:20px;
+    }
+    .modal {
+      background:#fff; border-radius:14px; padding:20px; max-width:540px; width:100%;
+      box-shadow: 0 30px 60px rgba(10,10,20,0.25);
+    }
+    .modal h3 { margin-top:0; color:var(--primary) }
+    .modal .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:14px; }
+
+    /* success box */
+    .success {
+      border-left:6px solid #67c27b;
+      background: linear-gradient(90deg, rgba(103,194,123,0.06), rgba(103,194,123,0.02));
+      padding:12px; border-radius:10px;
+    }
+    footer { text-align:center; margin-top:20px; color:var(--muted); font-size:0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Request Deletion of Your Personal Data</h1>
+    <p class="small">Submit this form to request that Cake Fairy remove your personal data from our systems.</p>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Data Deletion Request</h2>
+        <p class="muted">We take data privacy seriously. To protect your account and other users, we require some basic information to verify your identity before processing deletion requests.</p>
+
+        <!-- NOTE: Replace the action URL with your server endpoint that handles deletion requests securely -->
+        <form id="deletionForm" method="post" action="/request-data-deletion" enctype="multipart/form-data" autocomplete="on" novalidate>
+          <!-- Placeholder for server-side CSRF field -->
+          <!-- <input type="hidden" name="csrf_token" value="__CSRF_TOKEN__"> -->
+
+          <label for="fullName">Full name <span class="small" aria-hidden="true">• required</span></label>
+          <input id="fullName" name="full_name" type="text" placeholder="Jane Doe" required>
+
+          <div class="row" style="margin-top:12px;">
+            <div class="col">
+              <label for="email">Email address <span class="small">• required</span></label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="col">
+              <label for="phone">Phone number (optional)</label>
+              <input id="phone" name="phone" type="tel" placeholder="+263 77X XXX XXX">
+            </div>
+          </div>
+
+          <label for="identifier" style="margin-top:12px;">Identify your account (order number, username, or customer ID)</label>
+          <input id="identifier" name="account_identifier" type="text" placeholder="Order #12345 or username">
+
+          <label for="reason" style="margin-top:12px;">Reason for deletion (optional)</label>
+          <textarea id="reason" name="reason" placeholder="Tell us why you want your data removed — this helps us improve."></textarea>
+
+          <label for="verification" style="margin-top:12px;">Verify identity (choose one)</label>
+          <select id="verification" name="verification_method" required>
+            <option value="email">Send verification link to email (recommended)</option>
+            <option value="upload">Upload ID document (driver's license / national ID) — optional</option>
+            <option value="phone">Verify by phone (SMS/Call)</option>
+          </select>
+
+          <div id="fileUploadRow" style="margin-top:10px; display:none;">
+            <label for="idFile">Upload ID document (if selected)</label>
+            <input id="idFile" name="id_document" type="file" accept=".pdf,image/*">
+            <p class="small">If you upload an ID, we will delete the file after we verify your identity. Please avoid sending highly sensitive documents unless absolutely necessary.</p>
+          </div>
+
+          <div style="margin-top:14px;">
+            <label>
+              <input id="confirmGDPR" name="consent" type="checkbox" required>
+              <span style="margin-left:8px;">I confirm that I am the data subject or an authorized representative and request deletion of my personal data.</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="primary" id="openModalBtn">Submit Request</button>
+            <button type="reset" class="ghost">Clear</button>
+            <div class="small" style="margin-left:auto;">Prefer to contact us directly? <a href="mailto:sales@cakefairy1.com">sales@cakefairy1.com</a></div>
+          </div>
+
+          <p class="note">Privacy note: Do not include payment card numbers or highly sensitive personal data in the message body. We will never ask for your full payment card number via email or forms.</p>
+        </form>
+      </section>
+
+      <aside class="card" aria-labelledby="help-heading">
+        <h2 id="help-heading">How it works</h2>
+        <div class="help">
+          <ol style="margin:0 0 0.6em 1.1em; padding:0;">
+            <li><strong>Verify identity:</strong> We will verify you via email, phone or a secure ID check.</li>
+            <li><strong>Review:</strong> Our data team reviews the request and checks for legal obligations (we may need to retain some data for legal or tax reasons).</li>
+            <li><strong>Deletion:</strong> When approved, we remove personal data from active systems and disable your account. Some backup copies may persist for a limited time for legal or technical reasons.</li>
+          </ol>
+          <p class="small">Typical processing time: <strong>up to 30 days</strong>. We will notify you by email when your request is complete or if we need more information.</p>
+        </div>
+
+        <h3 style="margin-top:18px;">What we may retain</h3>
+        <p class="small">In some cases we may need to keep:</p>
+        <ul style="margin-top:6px;">
+          <li>Transaction records for accounting and legal compliance.</li>
+          <li>Records required to prevent fraud or abuse.</li>
+        </ul>
+
+        <h3 style="margin-top:12px;">Contact & legal</h3>
+        <p class="small">If you have questions, email <a href="mailto:sales@cakefairy1.com">sales@cakefairy1.com</a> or call +263 773 218 242.</p>
+
+        <div style="margin-top:12px;">
+          <strong>Need help from legal?</strong>
+          <p class="small">If you are an authorized representative, please attach proof of authorization with your request.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Success message placeholder (hidden until success) -->
+    <div id="successBox" class="card" style="display:none;">
+      <div class="success">
+        <strong>Request submitted</strong>
+        <p class="small" style="margin-top:6px;">Thanks — we've received your deletion request. We'll verify the information you provided and email you about next steps. Reference ID: <span id="refId">—</span></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Cake Fairy • <a href="https://www.cakefairy1.com/privacy.html">Privacy Policy</a> • Data Deletion Request
+  </footer>
+
+  <!-- Confirmation modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal" role="document">
+      <h3 id="modalTitle">Confirm Data Deletion Request</h3>
+      <p class="small">Submitting this request will begin the process to delete your personal data from Cake Fairy systems. This may disable your account and remove order history from your user view. Certain records may be retained as required by law.</p>
+      <div class="modal-actions">
+        <button id="confirmBtn" class="primary">Yes, submit request</button>
+        <button id="cancelBtn" class="ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // UI behavior: show/hide file upload row
+    const verificationSelect = document.getElementById('verification');
+    const fileRow = document.getElementById('fileUploadRow');
+    verificationSelect.addEventListener('change', () => {
+      fileRow.style.display = verificationSelect.value === 'upload' ? 'block' : 'none';
+    });
+
+    // Modal logic
+    const modal = document.getElementById('modalBackdrop');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const form = document.getElementById('deletionForm');
+    const successBox = document.getElementById('successBox');
+    const refIdSpan = document.getElementById('refId');
+
+    function openModal() {
+      // Basic client-side validation before showing modal
+      if (!form.reportValidity()) return;
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+      // trap focus (simple)
+      confirmBtn.focus();
+    }
+    function closeModal() {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+      openModalBtn.focus();
+    }
+
+    openModalBtn.addEventListener('click', openModal);
+    cancelBtn.addEventListener('click', closeModal);
+
+    // On confirm, submit form via XHR (AJAX) to keep user on the page and show friendly confirmation
+    confirmBtn.addEventListener('click', async () => {
+      // Create FormData for submission
+      const formData = new FormData(form);
+      // Provide immediate feedback
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'Submitting…';
+
+      try {
+        // Replace with your real endpoint. Here we simulate successful submission.
+        // const resp = await fetch(form.action, { method: 'POST', body: formData, credentials: 'same-origin' });
+        // const result = await resp.json();
+
+        // Simulated response (remove simulation for production)
+        await new Promise(r => setTimeout(r, 800)); // fake network delay
+        const result = { ok: true, request_id: 'DF-' + Date.now() };
+
+        if (result && result.ok) {
+          // Show success message
+          refIdSpan.textContent = result.request_id || '—';
+          successBox.style.display = 'block';
+          form.reset();
+          fileRow.style.display = 'none';
+          closeModal();
+          // Optionally, replace the form with a friendly message or hide it:
+          form.style.display = 'none';
+        } else {
+          alert('There was an error submitting your request. Please try again or email sales@cakefairy1.com');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Submission failed. Please check your connection and try again.');
+      } finally {
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Yes, submit request';
+      }
+    });
+
+    // Accessibility: close modal with Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
+    });
+  </script>
+</body>
+</html>
